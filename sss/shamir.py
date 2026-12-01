@@ -32,6 +32,8 @@ def decrypt(shares, threshold, total_shares):
 
     return _interpolate(shares, PRIME)
 
+# Interpolation is performed in GF(PRIME): additions and multiplications are
+# reduced modulo the prime in _interpolate and _lagrange_poly_at.
 def _interpolate(shares, prime):
     secret = 0
     for x_j, y_j in shares:

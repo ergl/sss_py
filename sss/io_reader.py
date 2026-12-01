@@ -22,6 +22,8 @@ def parse_secret(threshold, total_shares):
     chosen_prime = shamir.PRIME
     prime_width = (chosen_prime.bit_length() // 8) - 1
     data_str = input('Enter the secret, at most {} ASCII characters: '.format(prime_width))
+    # The error messages here contain no secret material; printing the
+    # recovered secret in print_secret() is intentional CLI output.
     if len(data_str) > prime_width:
         print("Error: Secret too large", file=sys.stderr)
         sys.exit(1)
